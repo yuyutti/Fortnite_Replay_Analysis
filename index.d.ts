@@ -8,8 +8,8 @@ import Decimal from "decimal.js";
 export interface ProcessedPlayerInfo {
     playerId: number | null;
     partyNumber: number | null;
-    Placement: number | null;
-    fallbackPlacement: number | null;
+    Placement: number | null | undefined;
+    fallbackPlacement: number | null | undefined;
 
     Kills: number | null;
     TeamKills: number | null;
@@ -23,16 +23,16 @@ export interface ProcessedPlayerInfo {
     IsBot: boolean;
     IsPartyLeader: boolean;
     IsReplayOwner: boolean;
-    IsUsingAnonymousMode: boolean;
-    IsUsingStreamerMode: boolean;
-    HasThankedBusDriver: boolean;
+    IsUsingAnonymousMode: boolean | null | undefined;
+    IsUsingStreamerMode: boolean | null | undefined;
+    HasThankedBusDriver: boolean | null | undefined;
     IsDisconnection: boolean;
 
     matchName: string;
 }
 
 export interface PlacementTeam {
-    teamIndex: number;
+    teamIndex: number | null;
     placement: number | null;
     players: {
         epicId: string | null;

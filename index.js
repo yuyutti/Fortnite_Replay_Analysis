@@ -4,25 +4,8 @@ const path = require('path');
 const Decimal = require('decimal.js');
 const { execFile } = require('child_process');
 
-function normalizeProjectRoot(root) {
-    const marker = path.join('node_modules', 'fortnite-replay-analysis');
-    const idx = root.lastIndexOf(marker);
-
-    if (idx !== -1) {
-        return root.slice(0, idx);
-    }
-
-    return root;
-}
-
 function getBinaryPath() { // OS判定して自己完結バイナリの実行ファイルパスを返す
-    let projectRoot =
-        process.env.INIT_CWD || process.cwd();
-
-    projectRoot = normalizeProjectRoot(projectRoot);
-
-    const baseDir = path.resolve(projectRoot, 'node_modules', 'fortnite-replay-analysis', 'CSproj', 'bin', 'Release', 'net10.0');
-    // const baseDir = path.resolve(projectRoot, 'CSproj', 'bin', 'Release', 'net10.0');
+    const baseDir = path.join(__dirname, 'CSproj', 'bin', 'Release', 'net10.0');
 
     switch (os.platform()) {
         case 'win32':
@@ -669,8 +652,7 @@ function buildPlacementFromPlayerInfo(playerInfo) {
     const placementMap = {};
     for (const t of teamArray) {
         if (t.placement != null) {
-            placementMap[t.placement] =
-                t.players.map(p => p.epicName);
+            (placementMap[t.placement] ??= []).push(...t.players.map(p => p.epicName));
         }
     }
 
