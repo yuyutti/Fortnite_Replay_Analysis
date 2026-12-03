@@ -9,7 +9,8 @@
   "main": "index.js",
   "types": "index.d.ts",
   "scripts": {
-    "test": "node test.js",
+    "test": "node --test test/index.test.cjs test/replayAnalysis.contract.test.cjs",
+    "example:replay": "node test.js",
     "postinstall": "node ./chmod.js"
   },
   "keywords": [
