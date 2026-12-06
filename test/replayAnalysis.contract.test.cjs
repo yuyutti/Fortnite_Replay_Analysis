@@ -33,7 +33,7 @@ test("ReplayAnalysis preserves all three placement modes and recovers after nati
         const [error, output] = next;
         queueMicrotask(() => callback(error, output, ""));
     });
-    const modulePath = require.resolve("..");
+    const modulePath = process.env.FORTNITE_ANALYSIS_TEST_PACKAGE || require.resolve("..");
     const { ReplayAnalysis } = require(modulePath);
     t.after(() => { delete require.cache[modulePath]; });
 
